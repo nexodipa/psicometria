@@ -1,5 +1,7 @@
 # psicometria
 
+[English quick start](README.en.md)
+
 Utilidades psicométricas en Python sin dependencias (solo biblioteca estándar, Python ≥ 3.10). Pensado para quien necesita las cuentas correctas y legibles, no un entorno estadístico completo.
 
 ```python
