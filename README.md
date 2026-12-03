@@ -2,7 +2,25 @@
 
 [English quick start](README.en.md)
 
-Utilidades psicométricas en Python sin dependencias (solo biblioteca estándar, Python ≥ 3.10). Pensado para quien necesita las cuentas correctas y legibles, no un entorno estadístico completo.
+Biblioteca Python para calcular fiabilidad, error de medida, cambio fiable y tamaños del efecto en ejercicios o análisis reproducibles. Requiere Python ≥ 3.10 y no tiene dependencias de ejecución. No contiene baremos comerciales ni evalúa o diagnostica por sí sola.
+
+## Primer cálculo reproducible
+
+```sh
+git clone https://github.com/nexodipa/psicometria.git
+cd psicometria
+python -m pip install .
+```
+
+Con una desviación estándar de referencia de 15 y fiabilidad de 0.90, el error estándar de medida es aproximadamente 4.74 puntos. Estas cifras son ilustrativas, no corresponden a una persona ni a un test concreto:
+
+```python
+import psicometria as ps
+
+print(round(ps.sem(sd=15, reliability=0.9), 2))  # 4.74
+```
+
+## Más ejemplos
 
 ```python
 import psicometria as ps
