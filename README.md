@@ -20,6 +20,29 @@ import psicometria as ps
 print(round(ps.sem(sd=15, reliability=0.9), 2))  # 4.74
 ```
 
+## Ejercicio: un alfa perfecto no valida una interpretación
+
+**Predice primero:** si tres ítems contienen exactamente el mismo dato, ¿su alfa será alto? ¿Qué nos permite afirmar sobre un criterio externo?
+
+```python
+import psicometria as ps
+from statistics import correlation
+
+# Filas ficticias. Las columnas repiten exactamente el mismo indicador.
+proxy = [1, 1, 2, 2, 3, 3, 4, 4]
+criterio = [1, 4, 1, 4, 1, 4, 1, 4]
+items = [[valor] * 3 for valor in proxy]
+
+print(f"Alfa de los ítems: {ps.cronbach_alpha(items):.2f}")
+print(f"Correlación con el criterio ficticio: {correlation(proxy, criterio):.2f}")
+```
+
+El alfa es **1.00** porque las columnas son copias exactas: coinciden por construcción, no porque cubran bien un constructo. La correlación con el criterio ficticio es **0.00** en estas ocho filas. Por sí solo, este resultado tampoco establece que una interpretación sea inválida: el ejemplo está construido para que ambas cifras puedan coexistir. No son datos de personas ni normas de un test.
+
+**Para discutir:** si quisieras interpretar el instrumento como una medida de comprensión lectora, ¿qué evidencia sobre el contenido, las respuestas y su relación con otras medidas necesitarías para ese uso?
+
+Fuentes: [Cronbach (1951), artículo original sobre alfa](https://doi.org/10.1007/BF02310555); [AERA, APA y NCME, *Estándares para Pruebas Educativas y Psicológicas*, capítulo 1](https://www.testingstandards.net/open-access-files.html).
+
 ## Más ejemplos
 
 ```python
